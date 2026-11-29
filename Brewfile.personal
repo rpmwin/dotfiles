@@ -35,3 +35,5 @@ brew "helm"
 brew "ffmpeg"
 brew "whisper-cpp"
 cask "headlamp" if OS.mac?
+cask "postman" if OS.mac?
+cask "firefox" if OS.mac?
