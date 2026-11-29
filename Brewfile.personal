@@ -31,6 +31,7 @@ vscode "codetypess.xlsx-diff"
 
 # Recording-project lab and QC (sandbox repo)
 brew "kind"
+brew "helm"
 brew "ffmpeg"
 brew "whisper-cpp"
 cask "headlamp" if OS.mac?
