@@ -28,3 +28,12 @@ vscode "ms-python.python"
 vscode "ms-python.vscode-pylance"
 vscode "ms-python.debugpy"
 vscode "codetypess.xlsx-diff"
+
+# Recording-project lab and QC (sandbox repo)
+brew "kind"
+brew "helm"
+brew "ffmpeg"
+brew "whisper-cpp"
+cask "headlamp" if OS.mac?
+cask "postman" if OS.mac?
+cask "firefox" if OS.mac?
