@@ -37,3 +37,4 @@ brew "whisper-cpp"
 cask "headlamp" if OS.mac?
 cask "postman" if OS.mac?
 cask "firefox" if OS.mac?
+cask "zed" if OS.mac?
