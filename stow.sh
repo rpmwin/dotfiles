@@ -2,7 +2,7 @@
 # Stow all packages — auto-detects, cross-platform, idempotent
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
-cd "$DOTFILES"
+cd "$DOTFILES" || exit 1
 
 # First run: --adopt moves real files into repo + creates symlinks
 # After first run: normal stow (no --adopt)
@@ -18,8 +18,13 @@ for dir in */; do
   # Skip non-stow dirs
   [[ " ${skip[*]} " =~ " ${pkg} " ]] && continue
 
+  # claude/: link each file, never a whole folder. Otherwise skills, rules and
+  # hooks that Claude or a plugin installs into ~/.claude land in this public repo.
+  fold=""
+  [[ "$pkg" == "claude" ]] && fold="--no-folding"
+
   echo "Stowing $pkg..."
-  stow -v $ADOPT --target="$HOME" "$pkg"
+  stow -v $ADOPT $fold --target="$HOME" "$pkg"
 done
 
 echo "All packages stowed."
