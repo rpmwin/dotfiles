@@ -20,6 +20,7 @@ dots update    # git pull + brew bundle + re-stow
 dots check     # verify symlinks point into ~/dotfiles
 dots add "msg" # git add -A + commit + push
 dots edit      # open repo in $EDITOR
+dots skills    # list every Claude skill: global, project, archived
 dots status    # git status of the repo
 ```
 
