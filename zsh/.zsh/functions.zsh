@@ -88,6 +88,7 @@ dots() {
     check)  "$DOTFILES/scripts/symlink-check.sh" ;;
     add)    cd "$DOTFILES" && git add -A && git commit -m "${2:-update dotfiles}" && git push ;;
     status) cd "$DOTFILES" && git status ;;
-    *)      echo "Usage: dots {update|edit|cd|check|add|status}" ;;
+    skills) shift; "$DOTFILES/scripts/skills-list.sh" "$@" ;;
+    *)      echo "Usage: dots {update|edit|cd|check|add|status|skills}" ;;
   esac
 }

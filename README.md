@@ -46,6 +46,7 @@ dots update    git pull + brew bundle + re-stow
 dots edit      open dotfiles in editor
 dots cd        cd to dotfiles
 dots check     verify all symlinks
+dots skills    list every Claude skill (global, project, archived)
 dots add "msg" git add + commit + push
 ```
 
