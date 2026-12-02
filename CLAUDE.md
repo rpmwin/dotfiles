@@ -57,7 +57,7 @@ Brewfile syntax is `brew "x"` / `cask "x"` / `tap "x"` / `vscode "x"` — never 
 2. `.zsh/exports.zsh` — history, shell options
 3. `.zsh/completions.zsh` — completion, keybindings
 4. `.zsh/aliases.zsh` — all aliases
-5. `.zsh/functions.zsh` — `mkcd killport extract tt ttls ttc g dots`
+5. `.zsh/functions.zsh` — `mkcd killport extract tt ttls ttc g dots plain fancy`
 6. `.zsh/plugins.zsh` — oh-my-posh, fzf, zoxide, direnv, atuin, mise, autosuggestions, syntax-highlighting (last)
 7. `.zsh/macos.zsh` / `.zsh/linux.zsh` — OS-gated
 8. `~/.zsh/local.zsh` — machine-local overrides + secrets (gitignored)

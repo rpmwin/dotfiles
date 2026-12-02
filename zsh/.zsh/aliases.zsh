@@ -14,11 +14,11 @@ alias y='yazi'
 
 
 # File & Navigation
-alias ls='eza --icons --group-directories-first'
-alias ll='eza -la --group --icons --group-directories-first'
-alias la='eza -la --icons --group-directories-first'
+alias ls='_eza --group-directories-first'
+alias ll='_eza -la --group --group-directories-first'
+alias la='_eza -la --group-directories-first'
 alias lsd='eza -d */'
-alias tree='eza --tree --icons'
+alias tree='_eza --tree'
 
 alias cat='bat --paging=never --style=plain'
 alias less='bat'
