@@ -70,6 +70,15 @@ g() {
   esac
 }
 
+# Plain mode: no icons, simple prompt. For phones and terminals without a Nerd Font.
+# On when ~/.zsh/plain exists, PLAIN_TERM=1, or the shell is an SSH session.
+_is_plain() { [[ "$PLAIN_TERM" == 1 || -f ~/.zsh/plain || -n "$SSH_CONNECTION" ]]; }
+_eza() {
+  if _is_plain; then command eza "$@"; else command eza --icons=auto "$@"; fi
+}
+plain() { touch ~/.zsh/plain && exec zsh; }
+fancy() { rm -f ~/.zsh/plain; unset PLAIN_TERM; exec zsh; }
+
 # Dotfiles manager
 dots() {
   case "$1" in
