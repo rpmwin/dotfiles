@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Claude Code statusline: two rows, each split to the left and right edges.
-IFS=$'\x1f' read -r dir model effort ctx used size cost ms added removed h5 d7 < <(jq -r '[
+IFS=$'\x1f' read -r dir model effort ctx used size cost ms added removed h5 d7 r5 r7 < <(jq -r '[
   (.workspace.current_dir // .cwd // "?"),
   (.model.display_name // "?"),
   (.effort.level // ""),
@@ -12,7 +12,9 @@ IFS=$'\x1f' read -r dir model effort ctx used size cost ms added removed h5 d7 <
   (.cost.total_lines_added // 0),
   (.cost.total_lines_removed // 0),
   (.rate_limits.five_hour.used_percentage // "" | if . == "" then . else floor end),
-  (.rate_limits.seven_day.used_percentage // "" | if . == "" then . else floor end)
+  (.rate_limits.seven_day.used_percentage // "" | if . == "" then . else floor end),
+  (.rate_limits.five_hour.resets_at // "" | if . == "" then . else strflocaltime("%H:%M") end),
+  (.rate_limits.seven_day.resets_at // "" | if . == "" then . else strflocaltime("%a %H:%M") end)
 ] | map(tostring) | join("\u001f")')
 
 branch=$(git -C "$dir" branch --show-current 2>/dev/null)
@@ -40,4 +42,4 @@ color=2
 [ "$ctx" -ge 85 ] && color=31
 
 stats=$(LC_ALL=C printf '$%.2f | %dm | +%s -%s' "$cost" "$(( ms / 60000 ))" "$added" "$removed")
-row "context $ctx% used (${used}k of ${size}k)" "$color" "$stats${h5:+ | 5h limit $h5%}${d7:+ | week $d7%}"
+row "context $ctx% used (${used}k of ${size}k)" "$color" "$stats${h5:+ | 5h $h5%${r5:+ resets $r5}}${d7:+ | week $d7%${r7:+ resets $r7}}"
