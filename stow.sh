@@ -16,12 +16,12 @@ for dir in */; do
   pkg="${dir%/}"
 
   # Skip non-stow dirs
-  [[ " ${skip[*]} " =~ " ${pkg} " ]] && continue
+  [[ " ${skip[*]} " == *" ${pkg} "* ]] && continue
 
-  # claude/: link each file, never a whole folder. Otherwise skills, rules and
-  # hooks that Claude or a plugin installs into ~/.claude land in this public repo.
+  # claude/, herdr-app/: link each file, never a whole folder. Otherwise app
+  # state, skills and hooks written next to them land in this public repo.
   fold=""
-  [[ "$pkg" == "claude" ]] && fold="--no-folding"
+  [[ "$pkg" == "claude" || "$pkg" == "herdr-app" ]] && fold="--no-folding"
 
   echo "Stowing $pkg..."
   stow -v $ADOPT $fold --target="$HOME" "$pkg"

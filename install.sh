@@ -130,12 +130,12 @@ mkdir -p "${PROJECTS:-$HOME/dev}"
 # 11. Non-brew tools (prompted)
 # ----------------------------------------------------------
 if [[ "$OS" == "Darwin" ]]; then
-  read -p "Install bun / opencode / herdr via their installers? [y/N] " -n 1 -r
+  read -p "Install bun / opencode / Herdr app via their installers? [y/N] " -n 1 -r
   echo
   if [[ $REPLY =~ ^[Yy]$ ]]; then
     command -v bun &>/dev/null      || curl -fsSL https://bun.com/install | bash
     command -v opencode &>/dev/null || curl -fsSL https://opencode.ai/install | bash
-    command -v herdr &>/dev/null    || curl -fsSL https://herdr.dev/install.sh | sh
+    [[ -d /Applications/Herdr.app || -d "$HOME/Applications/Herdr.app" ]] || curl -fsSL https://releases.herdr.dev/app/install.sh | sh
   fi
 fi
 command -v mise &>/dev/null && mise install -y
