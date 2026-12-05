@@ -83,7 +83,7 @@
     "commit-commands@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": false,
     "claude-md-management@claude-plugins-official": false,
-    "session-report@claude-plugins-official": true,
+    "session-report@claude-plugins-official": false,
     "context7@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
     "github@claude-plugins-official": false,
@@ -191,7 +191,8 @@
   },
   "env": {
     "BASH_MAX_OUTPUT_LENGTH": "15000",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku",
+    "CAVEMAN_DEFAULT_MODE": "off"
   },
   "remoteControlAtStartup": true,
   "disableClaudeAiConnectors": true,
@@ -215,6 +216,27 @@
     "skill-creator": "user-invocable-only",
     "deep-research": "user-invocable-only",
     "computer-use": "user-invocable-only",
-    "built-in-browser": "user-invocable-only"
-  }
+    "built-in-browser": "user-invocable-only",
+    "caveman-init": "user-invocable-only",
+    "cavecrew": "user-invocable-only",
+    "caveman-commit": "user-invocable-only",
+    "caveman-compress": "user-invocable-only",
+    "caveman-discover": "user-invocable-only",
+    "caveman-evidence-review": "user-invocable-only",
+    "caveman-explore": "user-invocable-only",
+    "caveman-help": "user-invocable-only",
+    "caveman-learn": "user-invocable-only",
+    "caveman-manage": "user-invocable-only",
+    "caveman-optimize": "user-invocable-only",
+    "caveman-review": "user-invocable-only",
+    "caveman-setup": "user-invocable-only",
+    "caveman-stats": "user-invocable-only",
+    "investigate-first": "user-invocable-only",
+    "lean-build": "user-invocable-only",
+    "migration": "user-invocable-only",
+    "safe-refactor": "user-invocable-only",
+    "surgical-patch": "user-invocable-only",
+    "verify-and-stop": "user-invocable-only"
+  },
+  "prefersReducedMotion": true
 }
