@@ -12,3 +12,7 @@ Every line in context is sent again on every turn, so waste adds up.
 - Code in chat: MUST show only changed lines plus 1-2 lines of context.
 - MUST check `MEMORY.md` before saving a memory. A rule that belongs in a `CLAUDE.md` MUST go there, not in memory.
 - SHOULD tell the owner to `/clear` when the topic changes, or to `/compact` (saying what to keep) when context is large mid-task.
+- Browser: MUST search in standard mode first.
+- Browser: MUST read pages with `get_page_text`.
+- Browser: SHOULD take screenshots last, at `scale: 0.5`.
+- Browser: MUST load the `browser` skill before web page work.

@@ -8,7 +8,9 @@ Lanes, by the repo's `origin`:
 All repos:
 - MUST run `git fetch` and branch off the latest `origin/main`, one concern per branch and PR.
 - MUST NOT commit to the default branch (notebook excepted).
-- MUST NOT merge a PR, push to the default branch (notebook excepted), force-push or tag unless asked in the current chat.
+- MUST NOT push to the default branch (notebook excepted), force-push or tag unless asked in the current chat.
+- Merging, `github.com/rpmwin/*` only: MAY squash-merge a PR Claude opened once CI passes (or the repo has none), Claude has read the whole diff, and the PR holds only its own change. Then MUST give the owner the PR link and merge commit.
+- MUST ask before merging a PR that changes Claude's rules, permissions, hooks or settings, touches secrets, or deletes data, unless the owner asked for that merge in the current chat. Other remotes: merge only when asked in the current chat.
 - MUST NOT switch branches in a checkout another task uses. Add a worktree.
 - MUST run `git status` first. MUST stage named paths only, never `git add -A`, `--all` or `.`, and never the owner's unrelated changes.
 - MUST commit after each working step without asking: small, one concern. Not passing yet: start the subject with `wip:`.
@@ -19,7 +21,7 @@ All repos:
 
 Commit subject: `type(scope): summary`, type one of feat, fix, refactor, docs, chore, test, perf, build, ci. Imperative, lowercase, no period, under 60 characters. Body only when the why is not obvious: 1-3 lines, wrapped at 72, no file list.
 
-PRs: SHOULD be reviewable in 10 minutes. Title: the commit subject. The owner reviews and squash-merges. MUST use this body, dropping only empty sections:
+PRs: SHOULD be reviewable in 10 minutes. Title: the commit subject. The owner reviews and squash-merges, or Claude merges under the merging rule above. MUST use this body, dropping only empty sections:
 
 ```markdown
 ## What
