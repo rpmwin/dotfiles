@@ -16,7 +16,7 @@ if command -v fzf &>/dev/null; then
 fi
 
 # Zoxide (smart cd) — `cd` itself is zoxide-powered, like the old Mac
-command -v zoxide &>/dev/null && eval "$(zoxide init zsh --cmd cd)"
+command -v zoxide &>/dev/null && eval "$(zoxide init zsh --cmd cd)" && alias z=cd zi=cdi
 
 # Direnv
 command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
