@@ -10,7 +10,7 @@ Every line in context is sent again on every turn, so waste adds up.
 - MUST use a subagent only for a broad, noisy search, never for a known file or symbol. SHOULD give simple subagent work a cheaper model.
 - MUST reply with the answer only: no recap of tool output, no restating the question.
 - Code in chat: MUST show only changed lines plus 1-2 lines of context.
-- MUST check `MEMORY.md` before saving a memory. A rule that belongs in a `CLAUDE.md` MUST go there, not in memory.
+- Auto memory is off. A new fact or decision MUST go to the notebook (a track, `devices/` or `lessons/inbox.md`). A rule MUST go in a `CLAUDE.md` or rules file.
 - SHOULD tell the owner to `/clear` when the topic changes, or to `/compact` (saying what to keep) when context is large mid-task.
 - Browser: MUST search in standard mode first.
 - Browser: MUST read pages with `get_page_text`.
