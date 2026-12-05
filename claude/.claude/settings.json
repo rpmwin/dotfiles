@@ -80,9 +80,9 @@
   "enabledPlugins": {
     "caveman@caveman": true,
     "ponytail@ponytail": true,
-    "commit-commands@claude-plugins-official": true,
-    "security-guidance@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": false,
+    "security-guidance@claude-plugins-official": false,
+    "claude-md-management@claude-plugins-official": false,
     "session-report@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
@@ -193,5 +193,28 @@
     "BASH_MAX_OUTPUT_LENGTH": "15000",
     "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
   },
-  "remoteControlAtStartup": true
+  "remoteControlAtStartup": true,
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "dataviz": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "run": "user-invocable-only",
+    "loop": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "docs": "user-invocable-only",
+    "docx": "user-invocable-only",
+    "pptx": "user-invocable-only",
+    "xlsx": "user-invocable-only",
+    "pdf": "user-invocable-only",
+    "morning": "user-invocable-only",
+    "import-memory": "user-invocable-only",
+    "skill-creator": "user-invocable-only",
+    "deep-research": "user-invocable-only",
+    "computer-use": "user-invocable-only",
+    "built-in-browser": "user-invocable-only"
+  }
 }
