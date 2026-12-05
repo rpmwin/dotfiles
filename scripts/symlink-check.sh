@@ -2,59 +2,41 @@
 # Verify all stow symlinks are healthy
 # Usage: ./scripts/symlink-check.sh
 
+# shellcheck source=/dev/null
 source "$(dirname "$0")/utils.sh"
 
-DOTFILES="${DOTFILES:-$HOME/dotfiles}"
+DOTFILES="${DOTFILES:-$(cd "$(dirname "$0")/.." && pwd)}"
 errors=0
+count=0
 
 print_step "Checking symlinks..."
 
-# Expected symlinks: file_in_repo → target_in_home
-check_link() {
-  local target="$1"
-  local expected="$2"
-
-  if [[ -L "$target" ]]; then
-    actual=$(readlink "$target")
-    if [[ "$actual" == *"$expected"* ]]; then
-      print_ok "$target"
-    else
-      print_err "$target → $actual (expected *$expected*)"
-      ((errors++))
-    fi
-  elif [[ -e "$target" ]]; then
-    print_warn "$target exists but is NOT a symlink"
-    ((errors++))
-  else
-    print_warn "$target missing"
-    ((errors++))
+# Every tracked file in a stow package must resolve from $HOME to the repo copy.
+# -ef holds whether stow linked the file itself or a folder above it.
+while IFS= read -r file; do
+  case "$file" in
+    scripts/*|hooks/*|docs/*|.github/*|.claude/*) continue ;;
+    claude/settings.json|claude/.stow-local-ignore) continue ;;
+    */*) ;;
+    *) continue ;;
+  esac
+  target="$HOME/${file#*/}"
+  count=$((count + 1))
+  if [[ ! "$target" -ef "$DOTFILES/$file" ]]; then
+    print_warn "$target is not linked to $file"
+    errors=$((errors + 1))
+  elif [[ "$file" == claude/* || "$file" == herdr-app/* ]] && [[ ! -L "$target" ]]; then
+    print_warn "$target is reached through a linked folder. Unstow it, then run ./stow.sh."
+    errors=$((errors + 1))
   fi
-}
-
-# Core configs
-check_link "$HOME/.zshrc" "dotfiles/zsh/.zshrc"
-check_link "$HOME/.zshenv" "dotfiles/zsh/.zshenv"
-check_link "$HOME/.tmux.conf" "dotfiles/tmux/.tmux.conf"
-check_link "$HOME/.gitconfig" "dotfiles/git/.gitconfig"
-check_link "$HOME/.gitignore_global" "dotfiles/git/.gitignore_global"
-
-# .config symlinks
-check_link "$HOME/.config/nvim" "dotfiles/nvim/.config/nvim"
-check_link "$HOME/.config/ghostty" "dotfiles/ghostty/.config/ghostty"
-check_link "$HOME/.config/bat" "dotfiles/bat/.config/bat"
-check_link "$HOME/.config/btop" "dotfiles/btop/.config/btop"
-check_link "$HOME/.config/lazygit" "dotfiles/lazygit/.config/lazygit"
-check_link "$HOME/.config/yazi" "dotfiles/yazi/.config/yazi"
-check_link "$HOME/.config/mise" "dotfiles/mise/.config/mise"
-check_link "$HOME/.config/atuin" "dotfiles/atuin/.config/atuin"
-
-# Other
-check_link "$HOME/.ssh/config" "dotfiles/ssh/.ssh/config"
-check_link "$HOME/.poshthemes" "dotfiles/posh/.poshthemes"
+done < <(git -C "$DOTFILES" ls-files)
 
 echo ""
-if [[ $errors -eq 0 ]]; then
-  print_ok "All symlinks healthy!"
-else
-  print_err "$errors issue(s) found. Run ./stow.sh to fix."
+if [[ $count -eq 0 ]]; then
+  print_err "No files found in $DOTFILES."
+  exit 1
+elif [[ $errors -gt 0 ]]; then
+  print_err "$errors of $count files not linked. Run ./stow.sh to fix."
+  exit 1
 fi
+print_ok "All $count files linked."

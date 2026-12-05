@@ -12,6 +12,8 @@ ADOPT=""
 # Auto-detect: any dir with dotfiles (not scripts/hooks/docs/.github)
 skip=(scripts hooks docs .github .git .claude)
 
+failed=()
+
 for dir in */; do
   pkg="${dir%/}"
 
@@ -24,7 +26,12 @@ for dir in */; do
   [[ "$pkg" == "claude" || "$pkg" == "herdr-app" ]] && fold="--no-folding"
 
   echo "Stowing $pkg..."
-  stow -v $ADOPT $fold --target="$HOME" "$pkg"
+  stow -v $ADOPT $fold --target="$HOME" "$pkg" || failed+=("$pkg")
 done
+
+if [[ ${#failed[@]} -gt 0 ]]; then
+  echo "Failed to stow: ${failed[*]}" >&2
+  exit 1
+fi
 
 echo "All packages stowed."
