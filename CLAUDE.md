@@ -28,6 +28,7 @@ Every top-level dir except `bin/ scripts/ hooks/ docs/ .github/` is a stow packa
 `bin/` holds scripts run by path, not stowed:
 - `state_lint.py`: checks the workspace state files (`--all --root ~/dev/notebook`, `--self-test`)
 - `tokens.sh [days]`: token use by model and the largest chats
+- `improve-gate.sh [--run [--force]]`: weekly improvement run; the prompt is `RUN-improve.md` in notebook, the launchd plist is in `scripts/launchd/`
 
 Brewfiles: `Brewfile` (every machine), `Brewfile.personal` (GUI apps, VS Code extensions), `Brewfile.work` (work-only tools). Lines are `brew "x"`, `cask "x"`, `tap "x"` or `vscode "x"`.
 

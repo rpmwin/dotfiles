@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Not loaded by any script. Load by hand after the first manual run:
+     cp this file to ~/Library/LaunchAgents/
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.rpmwin.claude-improve.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.rpmwin.claude-improve</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>mkdir -p "$HOME/.cache/claude" &amp;&amp; "$HOME/dotfiles/bin/improve-gate.sh" --run &gt;&gt;"$HOME/.cache/claude/improve.log" 2&gt;&amp;1</string>
+  </array>
+  <!-- Local time; the Macs run on IST. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>21</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+</dict>
+</plist>
