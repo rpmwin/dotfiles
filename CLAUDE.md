@@ -8,7 +8,7 @@ Personal dotfiles for rpmwin, managed with GNU Stow. The source of truth for eve
 - Re-stow, safe to re-run: `./stow.sh`. First run over existing files: `./stow.sh --adopt`, then `git diff` to review what it pulled in.
 - `dots update`: git pull, brew bundle, re-stow.
 - `dots check`: check that symlinks point into `~/dotfiles`.
-- `dots add "type(scope): msg" <path>...`: commit the named paths on a branch (never `main`) and push.
+- `dots add "type(scope): msg" <path>...`: commit the named paths and push, from `main` (makes a `dots/` branch) or a `dots/` branch only.
 - `dots skills`: list every Claude skill (global, project, archived). Also `dots status`, `dots edit`, `dots cd`.
 - Check a shell change: `zsh -i -c exit` and `shellcheck <file>`.
 

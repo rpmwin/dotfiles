@@ -90,7 +90,12 @@ dots() {
       (( $# >= 3 )) || { echo 'Usage: dots add "type(scope): summary" <path>...'; return 1; }
       local msg="$2"; shift 2
       cd "$DOTFILES" || return
-      [[ "$(git branch --show-current)" != main ]] || git switch -c "dots/$(date +%Y%m%d-%H%M%S)" || return
+      local br="$(git branch --show-current)"
+      case "$br" in
+        main)   git switch -c "dots/$(date +%Y%m%d-%H%M%S)" || return ;;
+        dots/*) ;;
+        *)      echo "dots add: on '$br'; switch to main or a dots/ branch first"; return 1 ;;
+      esac
       git add -- "$@" && git commit -m "$msg" -- "$@" && git push -u origin HEAD ;;
     status) cd "$DOTFILES" && git status ;;
     skills) shift; "$DOTFILES/scripts/skills-list.sh" "$@" ;;
