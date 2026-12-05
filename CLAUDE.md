@@ -22,8 +22,8 @@ Every top-level dir except `bin/ scripts/ hooks/ docs/ .github/` is a stow packa
 - `herdr-app/`: `~/.config/herdr-app/settings.json`, linked file by file
 - `posh/`: `~/.poshthemes/`
 - `ssh/`: `~/.ssh/config` only
-- `claude/`: `~/.claude/CLAUDE.md`, `rules/`, `skills/<name>/`, `hooks/`, linked file by file. Run `./stow.sh` after adding a file.
-- `claude/settings.json`: a template outside `.claude/` on purpose. Claude Code rewrites `~/.claude/settings.json`, so `install.sh` copies the template only when the file is missing.
+- `claude/`: `~/.claude/CLAUDE.md`, `settings.json`, `rules/`, `skills/<name>/`, `hooks/`, linked file by file. Run `./stow.sh` after adding a file.
+- Claude Code writes to `~/.claude/settings.json`, so its changes show up in `git diff` here. Review them before a commit.
 
 `bin/` holds scripts run by path, not stowed:
 - `state_lint.py`: checks the workspace state files (`--all --root ~/dev/notebook`, `--self-test`)
@@ -49,6 +49,6 @@ Safety checks: the pre-commit hook (`core.hooksPath hooks/`, set by `install.sh`
 - MUST edit files in the repo or through their `~` symlink. MUST NOT replace a symlink with a copy.
 - SHOULD write POSIX-style shell unless a zsh feature is intended.
 - MUST test a shell change with `zsh -i -c exit` before calling it done.
-- A change to `claude/settings.json` MUST also be made in the live `~/.claude/settings.json` (or the reverse). Say which way you synced.
+- MUST run `claude/.claude/hooks/test_hooks.sh` before a hook change is merged.
 - User-level rule files: `paths:` globs match relative to the session's working directory, so a `~/...` pattern never matches. MUST NOT use `~` in a rule's `paths`.
 - `claude/.claude/hooks/herdr-agent-state.sh` is managed by Herdr. MUST NOT edit it.

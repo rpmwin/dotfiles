@@ -56,6 +56,17 @@ For anything more than a plain question:
 - MUST check docs (context7), `--help` or the source before using an API, flag or config key. MUST NOT invent one.
 - MUST say what was not verified. Compiling is not working.
 
+# Workspace
+
+- The workspace repo is `~/dev/notebook`. `MAP.md` there lists every project and track.
+- A hook injects the track list at chat start. The first message SHOULD name a track (`project/track: ...`).
+- Named track: MUST read only that file. None named and the work changes files: ask once.
+- After a commit in a project repo: MUST update the track's Status, Next and `updated`, and commit the workspace repo to `main` (`chore(state): <track> ...`).
+- New fact or decision: MUST write it at once, to your track or another track's Inbox. A settled choice also goes through `decide`.
+- Owner correction, or a cheaper or safer way: MUST add one line to `lessons/inbox.md`.
+- "new track X" or "new project Y": copy the template, update `MAP.md` and the project `STATE.md`, commit.
+- MUST read the matching file in `conventions/` only when writing state, opening a PR there or changing model settings.
+
 # Safety
 
 - MUST ask before anything irreversible or outward-facing the owner did not name: deleting data, sending messages, spending money, publishing, submitting.

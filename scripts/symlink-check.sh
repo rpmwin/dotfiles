@@ -16,7 +16,6 @@ print_step "Checking symlinks..."
 while IFS= read -r file; do
   case "$file" in
     bin/*|scripts/*|hooks/*|docs/*|.github/*|.claude/*) continue ;;
-    claude/settings.json|claude/.stow-local-ignore) continue ;;
     */*) ;;
     *) continue ;;
   esac
