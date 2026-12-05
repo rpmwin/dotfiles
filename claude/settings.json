@@ -1,5 +1,11 @@
 {
   "model": "sonnet",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "theme": "dark",
   "agentPushNotifEnabled": true,
   "permissions": {
@@ -129,6 +135,7 @@
     "command": "bash \"$HOME/.claude/hooks/statusline.sh\""
   },
   "env": {
-    "BASH_MAX_OUTPUT_LENGTH": "15000"
+    "BASH_MAX_OUTPUT_LENGTH": "15000",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
   }
 }
