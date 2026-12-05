@@ -1,6 +1,6 @@
 # Oh-My-Posh prompt (plain mode uses a simple prompt, see `plain` in functions.zsh)
 _omp="$(command -v oh-my-posh 2>/dev/null)"
-if _is_plain; then
+if is_plain; then
   PROMPT='%F{blue}%~%f %# '
 elif [[ -x "$_omp" ]]; then
   eval "$("$_omp" init zsh --config ~/.poshthemes/catppuccin_mocha.omp.json)"
