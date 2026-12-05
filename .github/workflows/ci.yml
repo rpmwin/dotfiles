@@ -48,3 +48,6 @@ jobs:
 
       - name: State lint self-test
         run: python3 bin/state_lint.py --self-test
+
+      - name: Improve gate self-test
+        run: bin/improve-gate.sh --self-test
