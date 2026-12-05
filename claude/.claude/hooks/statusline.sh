@@ -1,5 +1,15 @@
 #!/usr/bin/env bash
 # Claude Code statusline: two rows, each split to the left and right edges.
+input=$(cat)
+
+# Saved for the weekly improvement run's usage gate.
+cache=${CLAUDE_CACHE_DIR:-$HOME/.cache/claude}
+if jq -e '.rate_limits' <<<"$input" >/dev/null 2>&1; then
+  mkdir -p "$cache"
+  jq -c '{saved_at: (now | floor), rate_limits}' <<<"$input" >"$cache/usage.json.$$" &&
+    mv "$cache/usage.json.$$" "$cache/usage.json"
+fi
+
 IFS=$'\x1f' read -r dir model effort ctx used size cost ms added removed h5 d7 < <(jq -r '[
   (.workspace.current_dir // .cwd // "?"),
   (.model.display_name // "?"),
@@ -13,7 +23,7 @@ IFS=$'\x1f' read -r dir model effort ctx used size cost ms added removed h5 d7 <
   (.cost.total_lines_removed // 0),
   (.rate_limits.five_hour.used_percentage // "" | if . == "" then . else floor end),
   (.rate_limits.seven_day.used_percentage // "" | if . == "" then . else floor end)
-] | map(tostring) | join("\u001f")')
+] | map(tostring) | join("\u001f")' <<<"$input")
 
 branch=$(git -C "$dir" branch --show-current 2>/dev/null)
 if [ -n "$branch" ]; then
