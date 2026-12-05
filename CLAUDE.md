@@ -36,6 +36,7 @@ Every top-level dir except `scripts/ hooks/ docs/ .github/` is a stow package, s
 | `git/` | `~/.gitconfig`, `~/.gitconfig-personal`, `~/.gitignore_global` |
 | `ghostty/` `bat/` `btop/` `lazygit/` `yazi/` `atuin/` `mise/` `nvim/` | `~/.config/<tool>/` |
 | `tmux/` | `~/.tmux.conf` (plugins via TPM in `~/.tmux/plugins`) |
+| `herdr-app/` | `~/.config/herdr-app/settings.json` (the app keeps its other files there) |
 | `posh/` | `~/.poshthemes/` (oh-my-posh Catppuccin Mocha) |
 | `ssh/` | `~/.ssh/config` (no keys, ever) |
 | `claude/` | `~/.claude/CLAUDE.md`, `~/.claude/rules/`, `~/.claude/skills/<name>/`, `~/.claude/hooks/` |
