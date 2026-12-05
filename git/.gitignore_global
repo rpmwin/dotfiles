@@ -26,3 +26,5 @@ id_rsa*
 __pycache__/
 node_modules/
 .terraform/
+
+**/.claude/settings.local.json
