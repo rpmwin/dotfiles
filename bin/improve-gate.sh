@@ -74,15 +74,15 @@ improve() {
   } >"$run/inputs.md"
 
   # No shell, web or MCP tools: this script does all git and gh work.
-  # WORKSPACE_DIR points nowhere so the state hooks leave the real notebook alone.
+  # WORKSPACE_DIR cannot exist or be written, so the state hooks run no git there.
   {
     cat "$nb/RUN-improve.md"
     printf '\nWeek: %s\nRun folder: %s\n' "$week" "$run"
-  } | (cd "$nb" && WORKSPACE_DIR=$run/none timeout 1800 claude -p \
+  } | (cd "$nb" && WORKSPACE_DIR=/dev/null timeout 1800 claude -p \
     --model sonnet --effort medium --permission-mode dontAsk \
     --tools Read,Edit,Write,Glob,Grep \
     --allowedTools "Read(/$run/**)" "Edit(/$run/**)" \
-    --disallowedTools "Edit(/$run/*/.git)" "Read(~/dev/**)" "Read(~/dotfiles/**)" "Read(//Users/Shared/**)" \
+    --disallowedTools "Edit(/$run/**/.git)" "Edit(/$run/**/.git/**)" "Read(~/dev/**)" "Read(~/dotfiles/**)" "Read(//Users/Shared/**)" \
     --add-dir "$run" --strict-mcp-config --no-chrome) 2>&1 | tee "$run/claude.log"
 
   if changed "$df"; then
