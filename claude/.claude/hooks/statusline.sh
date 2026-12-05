@@ -1,16 +1,9 @@
 #!/usr/bin/env bash
-# Claude Code statusline: two rows, each split to the left and right edges.
-IFS=$'\x1f' read -r dir model effort ctx used size cost ms added removed h5 d7 < <(jq -r '[
+# Claude Code statusline: one plain row.
+IFS=$'\x1f' read -r dir model ctx h5 d7 < <(jq -r '[
   (.workspace.current_dir // .cwd // "?"),
   (.model.display_name // "?"),
-  (.effort.level // ""),
   (.context_window.used_percentage // 0 | floor),
-  ((.context_window.total_input_tokens // 0) / 1000 | floor),
-  ((.context_window.context_window_size // 0) / 1000 | floor),
-  (.cost.total_cost_usd // 0),
-  (.cost.total_duration_ms // 0 | floor),
-  (.cost.total_lines_added // 0),
-  (.cost.total_lines_removed // 0),
   (.rate_limits.five_hour.used_percentage // "" | if . == "" then . else floor end),
   (.rate_limits.seven_day.used_percentage // "" | if . == "" then . else floor end)
 ] | map(tostring) | join("\u001f")')
@@ -23,26 +16,5 @@ if [ -n "$branch" ]; then
   [ "${behind:-0}" -gt 0 ] && branch="$branch -$behind"
 fi
 
-# Claude Code sets COLUMNS; it truncates rows closer than 4 columns to the edge.
-width=$(( ${COLUMNS:-80} - 4 ))
-
-row() { # left, left color, right
-  local gap=$(( width - ${#1} - ${#3} ))
-  [ "$gap" -lt 2 ] && gap=2
-  printf '\033[%sm%s\033[0m%*s\033[2m%s\033[0m\n' "$2" "$1" "$gap" '' "$3"
-}
-
 short=${dir/#"$HOME"/\~}
-row "$short${branch:+  $branch}" 36 "$model${effort:+ | $effort}"
-
-cells=$(( width / 4 ))
-filled=$(( ctx * cells / 100 ))
-[ "$filled" -gt "$cells" ] && filled=$cells
-printf -v on '%*s' "$filled" ''
-printf -v off '%*s' "$(( cells - filled ))" ''
-color=32
-[ "$ctx" -ge 60 ] && color=33
-[ "$ctx" -ge 85 ] && color=31
-
-stats=$(LC_ALL=C printf '$%.2f | %dm | +%s -%s' "$cost" "$(( ms / 60000 ))" "$added" "$removed")
-row "ctx [${on// /#}${off// /-}] $ctx% ${used}k/${size}k" "$color" "$stats${h5:+ | 5h $h5%}${d7:+ | 7d $d7%}"
+printf '%s%s | %s | ctx %s%%%s' "$short" "${branch:+  $branch}" "$model" "$ctx" "${h5:+ | 5h $h5%}${d7:+ | 7d $d7%}"
