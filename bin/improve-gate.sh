@@ -1,5 +1,6 @@
 #!/bin/bash
-# Weekly improvement run: a usage gate, then a headless Claude run, then draft PRs.
+# Weekly improvement run: a usage gate, then a headless Claude run, then a draft notebook PR.
+# dotfiles is public: its changes stay on a local branch until the owner pushes them.
 # Usage: improve-gate.sh               print "run" or "skip: <reason>", change nothing
 #        improve-gate.sh --run         run if the gate passes (launchd)
 #        improve-gate.sh --run --force run without the gate (manual run)
@@ -86,8 +87,20 @@ improve() {
 
   if changed "$df"; then
     commit "$df" "chore: weekly improvement $week"
-    link=$(open_pr "$df" "$run/pr-dotfiles.md")
-    echo "$link"
+    link="dotfiles branch improve/$week"
+    [[ -s $run/pr-dotfiles.md ]] || echo "Weekly improvement run $week." >"$run/pr-dotfiles.md"
+    cat >>"$run/pr-notebook.md" <<MD
+
+## dotfiles (not pushed)
+Read the diff and the PR body first: the repo is public.
+
+\`\`\`
+git -C $DOTFILES diff origin/main...improve/$week
+cat $run/pr-dotfiles.md
+git -C $DOTFILES push -u origin improve/$week
+gh pr create -R rpmwin/dotfiles --draft --head improve/$week --title "chore: weekly improvement $week" --body-file $run/pr-dotfiles.md
+\`\`\`
+MD
   fi
   if changed "$nb"; then
     [[ ! -f $nb/lessons/done.md ]] || sed -i.bak "s|DOTFILES_PR|$link|g" "$nb/lessons/done.md"
