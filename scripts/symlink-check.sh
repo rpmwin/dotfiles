@@ -25,6 +25,9 @@ while IFS= read -r file; do
   if [[ ! "$target" -ef "$DOTFILES/$file" ]]; then
     print_warn "$target is not linked to $file"
     errors=$((errors + 1))
+  elif [[ "$file" == claude/* || "$file" == herdr-app/* ]] && [[ ! -L "$target" ]]; then
+    print_warn "$target is reached through a linked folder. Unstow it, then run ./stow.sh."
+    errors=$((errors + 1))
   fi
 done < <(git -C "$DOTFILES" ls-files)
 
