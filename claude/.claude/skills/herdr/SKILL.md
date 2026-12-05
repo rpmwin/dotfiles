@@ -1,12 +1,16 @@
 ---
 name: herdr
-description: Drive the Herdr app and herdr-core (hc). Use to arrange Herdr spaces, tabs or panes, change its look or keys, or start, read and message agents and long-running programs in persistent terminals.
+description: Drives the Herdr app and herdr-core (hc). Use to arrange Herdr spaces, tabs or panes, change its look or keys, or start, read and message agents and long-running programs in persistent terminals.
 ---
 
-The manuals ship with the installed version. Read the one the task needs:
+# Herdr
 
-- `hc --skill`: terminals, programs and other agents (herdr-core)
-- `herdr-app --skill`: the window, its spaces, tabs and panes
-- `~/.config/herdr-app/AGENTS.md`: layouts, keys, mods and settings
+The manuals ship with the installed version.
 
-`herdr` (the old terminal UI) is a different program. Do not use its commands here.
+## Rules
+
+- MUST read the manual the task needs before acting:
+  - `hc --skill`: terminals, programs and other agents (herdr-core)
+  - `herdr-app --skill`: the window, its spaces, tabs and panes
+  - `~/.config/herdr-app/AGENTS.md`: layouts, keys, mods and settings
+- MUST NOT use commands of `herdr`, the old terminal UI. It is a different program.
