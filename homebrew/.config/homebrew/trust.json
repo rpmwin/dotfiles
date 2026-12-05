@@ -1,5 +1,7 @@
 {
   "trustedformulae": [
-    "jandedobbeleer/oh-my-posh/oh-my-posh"
+    "jandedobbeleer/oh-my-posh/oh-my-posh",
+    "hashicorp/tap/terraform",
+    "derailed/k9s/k9s"
   ]
 }
