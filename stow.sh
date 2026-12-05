@@ -9,8 +9,8 @@ cd "$DOTFILES" || exit 1
 ADOPT=""
 [[ "$1" == "--adopt" ]] && ADOPT="--adopt"
 
-# Auto-detect: any dir with dotfiles (not scripts/hooks/docs/.github)
-skip=(scripts hooks docs .github .git .claude)
+# Auto-detect: any dir with dotfiles (not bin/scripts/hooks/docs/.github)
+skip=(bin scripts hooks docs .github .git .claude)
 
 failed=()
 
