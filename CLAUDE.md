@@ -14,7 +14,7 @@ Personal dotfiles for rpmwin, managed with GNU Stow. The source of truth for eve
 
 ## Layout
 
-Every top-level dir except `scripts/ hooks/ docs/ .github/` is a stow package linked into `$HOME`:
+Every top-level dir except `bin/ scripts/ hooks/ docs/ .github/` is a stow package linked into `$HOME`:
 - `zsh/`: `~/.zshrc`, `~/.zshenv`, `~/.zlogin`, `~/.zsh/*.zsh`
 - `git/`: `~/.gitconfig`, `~/.gitconfig-personal`, `~/.gitignore_global`
 - `ghostty/ bat/ btop/ lazygit/ yazi/ atuin/ mise/ nvim/ homebrew/`: `~/.config/<tool>/`
@@ -24,6 +24,10 @@ Every top-level dir except `scripts/ hooks/ docs/ .github/` is a stow package li
 - `ssh/`: `~/.ssh/config` only
 - `claude/`: `~/.claude/CLAUDE.md`, `rules/`, `skills/<name>/`, `hooks/`, linked file by file. Run `./stow.sh` after adding a file.
 - `claude/settings.json`: a template outside `.claude/` on purpose. Claude Code rewrites `~/.claude/settings.json`, so `install.sh` copies the template only when the file is missing.
+
+`bin/` holds scripts run by path, not stowed:
+- `state_lint.py`: checks the workspace state files (`--all --root ~/dev/notebook`, `--self-test`)
+- `tokens.sh [days]`: token use by model and the largest chats
 
 Brewfiles: `Brewfile` (every machine), `Brewfile.personal` (GUI apps, VS Code extensions), `Brewfile.work` (work-only tools). Lines are `brew "x"`, `cask "x"`, `tap "x"` or `vscode "x"`.
 

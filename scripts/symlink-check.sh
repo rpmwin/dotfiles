@@ -15,7 +15,7 @@ print_step "Checking symlinks..."
 # -ef holds whether stow linked the file itself or a folder above it.
 while IFS= read -r file; do
   case "$file" in
-    scripts/*|hooks/*|docs/*|.github/*|.claude/*) continue ;;
+    bin/*|scripts/*|hooks/*|docs/*|.github/*|.claude/*) continue ;;
     claude/settings.json|claude/.stow-local-ignore) continue ;;
     */*) ;;
     *) continue ;;
