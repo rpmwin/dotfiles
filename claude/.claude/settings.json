@@ -42,7 +42,7 @@
       "Bash(ruff format --check *)",
       "Bash(shellcheck *)"
     ],
-    "defaultMode": "acceptEdits",
+    "defaultMode": "auto",
     "ask": [
       "Bash(git reset --hard *)",
       "Bash(git clean *)",
@@ -114,6 +114,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "^(startup|resume|clear|compact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/session-start.sh\" || exit 1",
+            "timeout": 20
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -124,7 +134,51 @@
             "type": "command",
             "if": "Bash(git *)",
             "command": "bash \"$HOME/.claude/hooks/guard-git.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/prompt-check.sh\" || exit 1",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/pre-compact.sh\" || exit 1",
             "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/stop-check.sh\" || exit 1",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/session-end.sh\" || exit 1",
+            "timeout": 45
           }
         ]
       }
@@ -137,5 +191,6 @@
   "env": {
     "BASH_MAX_OUTPUT_LENGTH": "15000",
     "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
-  }
+  },
+  "remoteControlAtStartup": true
 }

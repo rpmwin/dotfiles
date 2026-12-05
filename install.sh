@@ -61,6 +61,12 @@ for d in .config/nvim .config/ghostty .config/bat .config/btop .config/lazygit .
   [[ -d "$HOME/$d" && ! -L "$HOME/$d" ]] && cp -r "$HOME/$d" "$BACKUP_DIR/"
 done
 
+# Claude Code writes a settings.json of its own; --adopt would pull it over ours.
+CLAUDE_SETTINGS="$HOME/.claude/settings.json"
+if [[ -f "$CLAUDE_SETTINGS" && ! -L "$CLAUDE_SETTINGS" ]]; then
+  mv "$CLAUDE_SETTINGS" "$BACKUP_DIR/claude-settings.json"
+fi
+
 # ----------------------------------------------------------
 # 4. Stow all packages
 # ----------------------------------------------------------
@@ -107,18 +113,7 @@ echo "==> Setting git hooks path..."
 git -C "$DOTFILES" config core.hooksPath hooks/
 
 # ----------------------------------------------------------
-# 9. Claude Code settings (template, copied only if missing)
-# ----------------------------------------------------------
-mkdir -p "$HOME/.claude"
-if [[ ! -s "$HOME/.claude/settings.json" ]] || [[ "$(tr -d '[:space:]' < "$HOME/.claude/settings.json")" == '{"theme":"dark"}' ]]; then
-  echo "==> Seeding ~/.claude/settings.json from template"
-  cp "$DOTFILES/claude/settings.json" "$HOME/.claude/settings.json"
-else
-  echo "==> ~/.claude/settings.json exists — compare with: diff ~/.claude/settings.json $DOTFILES/claude/settings.json"
-fi
-
-# ----------------------------------------------------------
-# 10. Machine-local override stubs (gitignored, never committed)
+# 9. Machine-local override stubs (gitignored, never committed)
 # ----------------------------------------------------------
 mkdir -p "$HOME/.zsh" "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
 [[ -f "$HOME/.zsh/local.zsh" ]] || printf '# Machine-local zsh: secrets, work aliases, extra PATH\n' > "$HOME/.zsh/local.zsh"
@@ -127,7 +122,7 @@ mkdir -p "$HOME/.zsh" "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
 mkdir -p "${PROJECTS:-$HOME/dev}"
 
 # ----------------------------------------------------------
-# 11. Non-brew tools (prompted)
+# 10. Non-brew tools (prompted)
 # ----------------------------------------------------------
 if [[ "$OS" == "Darwin" ]]; then
   read -p "Install bun / opencode / Herdr app via their installers? [y/N] " -n 1 -r
