@@ -4,7 +4,6 @@
   "agentPushNotifEnabled": true,
   "permissions": {
     "allow": [
-      "Bash(xargs cat *)",
       "Bash(xargs ls *)",
       "Bash(ssh-add -l)",
       "Bash(docker inspect *)",
@@ -12,10 +11,8 @@
       "Bash(docker compose ps *)",
       "Bash(mise ls *)",
       "Bash(mise current *)",
-      "Bash(mise install *)",
       "Bash(go build *)",
       "Bash(go test *)",
-      "Bash(go run *)",
       "Bash(go mod *)",
       "Bash(git log *)",
       "Bash(git diff *)",
@@ -23,10 +20,54 @@
       "Bash(git branch *)",
       "Bash(git stash *)",
       "Bash(npm run *)",
-      "Bash(bun run *)",
       "Bash(stow *)",
       "Read(~/dev/**)",
-      "Read(~/dotfiles/**)"
+      "Read(~/dotfiles/**)",
+      "Bash(git fetch *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch -c *)",
+      "Bash(git worktree add *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
+      "Bash(ruff check *)",
+      "Bash(ruff format --check *)",
+      "Bash(shellcheck *)"
+    ],
+    "defaultMode": "acceptEdits",
+    "ask": [
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(git checkout -- *)",
+      "Bash(git restore *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear *)",
+      "Bash(git branch -d *)",
+      "Bash(git branch -D *)",
+      "Bash(git branch --delete *)",
+      "Bash(git add -A*)",
+      "Bash(git add --all*)",
+      "Bash(git add .)",
+      "Bash(git commit *--amend*)",
+      "Bash(git commit *--no-verify*)",
+      "Bash(git push *--no-verify*)",
+      "Bash(ruff check *--fix*)",
+      "Bash(stow *--adopt*)",
+      "Bash(stow *-D *)",
+      "Bash(stow *--delete*)",
+      "Bash(gh pr merge *)",
+      "Bash(gh repo delete *)",
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Read(~/.zsh/local.zsh)"
+    ],
+    "deny": [
+      "Read(~/.ssh/id_*)",
+      "Read(~/.oci/**)",
+      "Read(.env)",
+      "Read(.env.*)"
     ]
   },
   "enabledPlugins": {
@@ -65,6 +106,19 @@
             "type": "command",
             "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "bash \"$HOME/.claude/hooks/guard-git.sh\"",
+            "timeout": 5
           }
         ]
       }

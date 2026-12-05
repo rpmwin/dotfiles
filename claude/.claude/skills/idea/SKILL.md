@@ -1,15 +1,20 @@
 ---
 name: idea
-description: Capture a new idea as its own file. Use when the user floats an idea, feature or project thought worth keeping, even mid-task.
+description: Captures a new idea as its own file. Use when the owner floats an idea, feature or project thought worth keeping, even mid-task.
 ---
 
 # Idea capture
 
+## Rules
+
 - MUST write one file per idea, never append to a shared list.
   - Tied to the current repo: `docs/ideas/YYYY-MM-DD-<slug>.md`.
   - Not tied to a repo: `~/dev/notebook/ideas/YYYY-MM-DD-<slug>.md`.
-- MUST fill only what the user said; put gaps under Open questions, never invent.
-- MUST commit it alone: `docs(ideas): <slug>`. Mid-task: one line to the user, then continue the task.
+- MUST fill in only what the owner said. Gaps go under Open questions. MUST NOT invent.
+- MUST commit the file on its own: `docs(ideas): <slug>`, following `rules/git.md`.
+- Mid-task: MUST tell the owner in one line, then continue the task.
+
+## Output
 
 ```markdown
 # <title>

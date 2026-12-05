@@ -1,27 +1,14 @@
-# Token Economy
+# Token economy
 
-Always loaded. Every token in context is re-sent on every turn, so waste compounds.
+Every line in context is sent again on every turn, so waste adds up.
 
-## Reading
-
-- MUST read only what the task needs: Grep/Glob first, then Read with `offset`/`limit` on large files.
+- MUST read only what the task needs: Grep or Glob first, then Read with `offset` and `limit` on big files.
 - MUST NOT re-read a file already in context or just edited.
-- MUST cap command output (`| head`, `--quiet`, `-q`, `--oneline`); never dump full logs, lockfiles or minified/generated files.
-- SHOULD prefer structured text (JSON, `--format`, `jq`) over prose or images.
-
-## Acting
-
-- MUST batch independent tool calls in one turn; prefer batch tools (e.g. `browser_batch`) over one call per step.
-- MUST load deferred tools in one ToolSearch call with every tool expected.
-- MUST stop after 2 failed attempts at the same approach and ask, not loop.
-- SHOULD use a subagent only for broad, noisy searches whose dumps would flood main context; never for a known file or symbol.
-
-## Writing
-
-- MUST keep replies to the answer: no recap of tool output, no restating the question.
-- MUST show only changed lines plus 1-2 lines of context for edits shown in chat.
-
-## Session hygiene (tell the user when it applies)
-
-- Suggest `/clear` when switching to an unrelated task.
-- Suggest `/compact` with what to keep when context is large mid-task.
+- MUST cap command output (`| head`, `-q`, `--oneline`, `jq`). MUST NOT dump logs, lockfiles, transcripts or generated files.
+- SHOULD prefer text and JSON over screenshots.
+- MUST run independent tool calls in one turn, and load all expected deferred tools in one ToolSearch call.
+- MUST use a subagent only for a broad, noisy search, never for a known file or symbol. SHOULD give simple subagent work a cheaper model.
+- MUST reply with the answer only: no recap of tool output, no restating the question.
+- Code in chat: MUST show only changed lines plus 1-2 lines of context.
+- MUST check `MEMORY.md` before saving a memory. A rule that belongs in a `CLAUDE.md` MUST go there, not in memory.
+- SHOULD tell the owner to `/clear` when the topic changes, or to `/compact` (saying what to keep) when context is large mid-task.

@@ -1,25 +1,25 @@
-# Git — commit freely, push never (unless asked)
+# Git
 
-- MUST put each change on its own branch off the latest `origin/main`, with its own PR. Never commit to `main`.
-- MUST NOT merge a PR unless asked in the current conversation.
-- MUST NOT switch branches in a checkout another task is using; add a worktree instead.
-- MUST commit after each logical, working step without asking — small and atomic, one concern per commit.
-- MUST NOT push, force-push, open PRs or create tags unless asked in the current conversation. One "push" approval is not standing approval.
-  - Exception: repos whose origin is `github.com/rpmwin/*` — pushing a feature branch and opening a PR at the end of a task is pre-approved. Never push to the default branch, force-push or tag there either.
-- MUST stage specific paths, not `git add -A` — never sweep the user's pre-existing or unrelated changes into a commit. Check `git status` before starting.
-- MUST use conventional subjects: `type(scope): summary` (feat, fix, refactor, docs, chore, test, perf, build, ci). Imperative, lowercase, no period, under 60 characters.
-- Commit body, when the why is not obvious: 1-3 short lines, wrapped at 72, saying what changed and why. No list of every file.
-- MUST NOT commit secrets, `.env`, keys or tokens — review `git diff --cached` first.
-- MUST NOT use `--no-verify`; fix what the hook reports.
-- MUST NOT amend, rebase or reset commits that are already pushed.
-- MUST ask before `git reset --hard`, `git clean`, `git checkout -- .`/`git restore .`, `git stash drop`, branch deletion — anything that discards uncommitted work.
-- If a checkpoint doesn't build/pass yet, prefix the subject with `wip:`.
+Lanes, by the repo's `origin`:
+- `github.com/rpmwin/*`: branch, push, open a PR and give the link. Pre-approved.
+- `rpmwin/notebook` only (notes): MAY also commit straight to `main` and push it. No other repo gets this.
+- Any other remote, or none: commit locally. MUST NOT push, open a PR or tag unless asked in the current chat. One approval covers one push.
 
-## Pull requests
+All repos:
+- MUST run `git fetch` and branch off the latest `origin/main`, one concern per branch and PR.
+- MUST NOT commit to the default branch (notebook excepted).
+- MUST NOT merge a PR, push to the default branch (notebook excepted), force-push or tag unless asked in the current chat.
+- MUST NOT switch branches in a checkout another task uses. Add a worktree.
+- MUST run `git status` first. MUST stage named paths only, never `git add -A`, `--all` or `.`, and never the owner's unrelated changes.
+- MUST commit after each working step without asking: small, one concern. Not passing yet: start the subject with `wip:`.
+- MUST review `git diff --cached` before each commit. MUST NOT commit secrets, `.env`, keys or tokens.
+- MUST NOT use `--no-verify`. Fix what the hook reports.
+- MUST NOT amend, rebase or reset pushed commits. To update a pushed branch, merge `origin/main` into it.
+- MUST ask before discarding uncommitted work: `git reset --hard`, `git clean`, `git checkout -- .`, `git restore .`, `git stash drop`, deleting a branch.
 
-- One concern per PR, small enough to review in 10 minutes.
-- Title: the conventional subject of the change.
-- MUST use this body; drop a section only when it would be empty:
+Commit subject: `type(scope): summary`, type one of feat, fix, refactor, docs, chore, test, perf, build, ci. Imperative, lowercase, no period, under 60 characters. Body only when the why is not obvious: 1-3 lines, wrapped at 72, no file list.
+
+PRs: SHOULD be reviewable in 10 minutes. Title: the commit subject. The owner reviews and squash-merges. MUST use this body, dropping only empty sections:
 
 ```markdown
 ## What
