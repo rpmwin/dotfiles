@@ -35,7 +35,7 @@ row() { # left, left color, right
 short=${dir/#"$HOME"/\~}
 row "$short${branch:+  $branch}" 36 "$model${effort:+ | $effort}"
 
-color=32
+color=2
 [ "$ctx" -ge 60 ] && color=33
 [ "$ctx" -ge 85 ] && color=31
 
