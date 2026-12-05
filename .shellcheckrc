@@ -1,0 +1,2 @@
+# Hooks source lib.sh; let shellcheck follow it.
+external-sources=true

@@ -53,7 +53,7 @@ For anything more than a plain question:
 - MUST match the surrounding code. MUST edit existing files; add one only when needed.
 - MUST NOT add unasked refactors, docstrings, backwards-compatibility shims, or comments that do not explain a non-obvious why.
 - SHOULD trust internal code and validate only at system boundaries.
-- MUST check docs (context7), `--help` or the source before using an API, flag or config key. MUST NOT invent one.
+- MUST check docs, `--help` or the source before using an API, flag or config key. MUST NOT invent one.
 - MUST say what was not verified. Compiling is not working.
 
 # Workspace
