@@ -14,6 +14,17 @@ Exploratory work — stacks vary per project. Projects live in `~/dev/pro` (seri
 - MUST NOT apply production-level strictness here unless asked.
 - Homelab / k8s work is a learning environment — suggestions welcome.
 
+## Layout
+
+| Path | What |
+|---|---|
+| `~/dev/pro/<repo>` | serious projects |
+| `~/dev/fun/<repo>` | experiments and games |
+| `~/dev/notebook` | notes not tied to a repo, and the index of all repos |
+| `~/dotfiles` | machine and Claude config |
+
+A new repo is private by default and starts with `README.md` (what, how to run), `CLAUDE.md` (from `~/dotfiles/docs/templates/project-CLAUDE.md`) and `.gitignore`. Add `docs/` folders only when there is something to put in them.
+
 ## Thinking before code
 
 - Ideas, brainstorms, decisions and specs live as separate files in the repo's `docs/` (`ideas/`, `brainstorm/`, `decisions/`, `specs/`); not tied to a repo → `~/dev/notebook`.
