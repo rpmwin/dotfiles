@@ -8,6 +8,7 @@
   },
   "theme": "dark",
   "agentPushNotifEnabled": true,
+  "autoMemoryEnabled": false,
   "permissions": {
     "allow": [
       "Bash(xargs ls *)",
