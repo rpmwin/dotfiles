@@ -1,20 +1,13 @@
 #!/usr/bin/env bash
-# Combined Claude Code statusline: caveman + ponytail badges.
-# Calls each plugin's own script from its newest installed version so badges
-# keep working across plugin updates.
-CFG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-latest() {
-  for f in "$CFG"/plugins/cache/"$1"/*/"$2"; do [ -f "$f" ] && printf '%s\n' "$f"; done | sort -V | tail -1
-}
+# Claude Code statusline: folder, git branch (* = uncommitted), model, context used.
+IFS=$'\t' read -r dir model ctx < <(jq -r '[
+  (.workspace.current_dir // .cwd // "?"),
+  (.model.display_name // "?"),
+  (.context_window.used_percentage // 0 | floor)
+] | @tsv')
 
-input=""
-[ -t 0 ] || input=$(cat)
+branch=$(git -C "$dir" branch --show-current 2>/dev/null)
+[ -n "$branch" ] && [ -n "$(git --no-optional-locks -C "$dir" status --porcelain 2>/dev/null)" ] && branch="$branch*"
 
-out=""
-for s in "$(latest caveman/caveman src/hooks/caveman-statusline.sh)" \
-         "$(latest ponytail/ponytail hooks/ponytail-statusline.sh)"; do
-  [ -n "$s" ] || continue
-  badge=$(printf '%s' "$input" | bash "$s" 2>/dev/null)
-  [ -n "$badge" ] && out="${out:+$out }$badge"
-done
-printf '%s' "$out"
+short=${dir/#"$HOME"\//}
+printf '%s%s  %s  ctx %s%%' "$short" "${branch:+  $branch}" "$model" "$ctx"
