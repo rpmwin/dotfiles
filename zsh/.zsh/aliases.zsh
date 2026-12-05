@@ -14,17 +14,14 @@ alias y='yazi'
 
 
 # File & Navigation
-# Claude Code shells set CLAUDECODE=1 and need plain ls, cat and less.
-if [[ -z $CLAUDECODE ]]; then
-  alias ls='_eza --group-directories-first'
-  alias ll='_eza -la --group --group-directories-first'
-  alias la='_eza -la --group-directories-first'
-  alias lsd='eza -d */'
-  alias tree='_eza --tree'
+alias ls='_eza --group-directories-first'
+alias ll='_eza -la --group --group-directories-first'
+alias la='_eza -la --group-directories-first'
+alias lsd='eza -d */'
+alias tree='_eza --tree'
 
-  alias cat='bat --paging=never --style=plain'
-  alias less='bat'
-fi
+alias cat='bat --paging=never --style=plain'
+alias less='bat'
 
 alias vi='nvim'
 alias nv='nvim'
