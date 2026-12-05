@@ -3,6 +3,8 @@
 Every line in context is sent again on every turn, so waste adds up.
 
 - MUST read only what the task needs: Grep or Glob first, then Read with `offset` and `limit` on big files.
+- Start of a task: MUST read the track file plus the one file it points to, nothing more, before the first reply. Read the next file only when the step needs it.
+- A long answer the owner will reuse (a checklist, coaching sheet, plan): MUST write it to a file in the repo and reply with the path and at most 5 lines.
 - MUST NOT re-read a file already in context or just edited.
 - MUST cap command output (`| head`, `-q`, `--oneline`, `jq`). MUST NOT dump logs, lockfiles, transcripts or generated files.
 - SHOULD prefer text and JSON over screenshots.
