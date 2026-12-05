@@ -17,10 +17,21 @@ Employer-specific context lives in gitignored `~/.claude/rules/local-*.md`, neve
 Files here are linked one by one from `~/dotfiles/claude`. Run `~/dotfiles/stow.sh` after adding one.
 
 Where things live:
-- `~/dev/pro/**`, `~/dev/fun/**` → personal projects (see `rules/projects.md`)
+- `~/dev/pro/**`, `~/dev/fun/**`, `~/dev/health` → personal projects (see `rules/projects.md`)
 - `~/dev/notebook` → private `rpmwin/notebook`: ideas, brainstorms and decisions not tied to a repo
 - `~/dotfiles/**` → dotfiles repo (PUBLIC; its own CLAUDE.md applies)
 - `~/.claude/**` → Claude config (see `rules/claude_config.md`)
+
+# Starting a conversation
+
+Do this before the first change in a repo. Skip it for a plain question.
+
+1. Read the repo's `CLAUDE.md` and `README.md`.
+2. Run `git status -sb`. If the checkout is dirty or on another task's branch, work in a new worktree.
+3. Read `docs/specs/` and `docs/decisions/` if they exist.
+4. State the task in one line. Ask questions only if the answer changes the work.
+
+End by saying what is done, pending and waiting on me. Put anything worth keeping in the repo, not only in chat.
 
 # Directives
 

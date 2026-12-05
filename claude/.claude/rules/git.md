@@ -1,5 +1,8 @@
 # Git — commit freely, push never (unless asked)
 
+- MUST put each change on its own branch off the latest `origin/main`, with its own PR. Never commit to `main`.
+- MUST NOT merge a PR unless asked in the current conversation.
+- MUST NOT switch branches in a checkout another task is using; add a worktree instead.
 - MUST commit after each logical, working step without asking — small and atomic, one concern per commit.
 - MUST NOT push, force-push, open PRs or create tags unless asked in the current conversation. One "push" approval is not standing approval.
   - Exception: repos whose origin is `github.com/rpmwin/*` — pushing a feature branch and opening a PR at the end of a task is pre-approved. Never push to the default branch, force-push or tag there either.
