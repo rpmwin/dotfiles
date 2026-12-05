@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal dotfiles for rpmwin, managed with GNU Stow. Source of truth for every machine — any config change made on a machine should land here and be pushed (`dots add "msg"`).
+Personal dotfiles for rpmwin, managed with GNU Stow. Source of truth for every machine — any config change made on a machine should land here through a branch and a PR.
 
 **This repo is PUBLIC** (github.com/rpmwin/dotfiles). Never commit secrets, private keys, tokens, work/employer details, internal hostnames or IPs. Those go in the gitignored local files listed below.
 
@@ -18,7 +18,7 @@ Re-stow (safe to re-run): `./stow.sh`. First time on a machine with existing fil
 ```bash
 dots update    # git pull + brew bundle + re-stow
 dots check     # verify symlinks point into ~/dotfiles
-dots add "msg" # git add -A + commit + push
+dots add "msg" <path>... # commit named paths on a branch (never main) and push
 dots edit      # open repo in $EDITOR
 dots skills    # list every Claude skill: global, project, archived
 dots status    # git status of the repo
