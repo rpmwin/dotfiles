@@ -58,14 +58,10 @@ For anything more than a plain question:
 
 # Workspace
 
-- The workspace repo is `~/dev/notebook`. `MAP.md` there lists every project and track.
-- A hook injects the track list at chat start. The first message SHOULD name a track (`project/track: ...`).
+- The workspace repo is `~/dev/notebook`.
 - Named track: MUST read only that file. None named and the work changes files: ask once.
 - After a commit in a project repo: MUST update the track's Status, Next and `updated`, and commit the workspace repo to `main` (`chore(state): <track> ...`).
-- New fact or decision: MUST write it at once, to your track or another track's Inbox. A settled choice also goes through `decide`.
-- Owner correction, or a cheaper or safer way: MUST add one line to `lessons/inbox.md`.
-- "new track X" or "new project Y": copy the template, update `MAP.md` and the project `STATE.md`, commit.
-- MUST read the matching file in `conventions/` only when writing state, opening a PR there or changing model settings.
+- New fact or decision, owner correction, new track or project: MUST read `~/.claude/ref/workspace.md` first, then follow it.
 
 # Safety
 

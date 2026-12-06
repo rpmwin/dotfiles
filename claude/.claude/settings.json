@@ -192,7 +192,8 @@
   "env": {
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000",
     "BASH_MAX_OUTPUT_LENGTH": "15000",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku",
+    "PONYTAIL_MAP": "0"
   },
   "remoteControlAtStartup": true,
   "disableClaudeAiConnectors": true,
