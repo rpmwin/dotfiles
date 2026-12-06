@@ -12,7 +12,7 @@ cask "tailscale-app" if OS.mac?  # second route to T3 Code from iPhone
 # cask "wireshark-app"
 # cask "bitwarden"        # import old Passwords.csv here, then delete the csv
 # cask "orbstack"         # lighter alternative to colima/Docker Desktop
-# cask "docker-desktop"
+cask "docker-desktop" if OS.mac?
 # cask "postman"
 cask "google-chrome" if OS.mac?
 # cask "claude"
@@ -38,3 +38,7 @@ cask "headlamp" if OS.mac?
 cask "postman" if OS.mac?
 cask "firefox" if OS.mac?
 cask "zed" if OS.mac?
+cask "raycast" if OS.mac?
+cask "telegram" if OS.mac?
+cask "microsoft-edge" if OS.mac?
+cask "iterm2" if OS.mac?
