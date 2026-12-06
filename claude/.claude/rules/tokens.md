@@ -24,5 +24,3 @@ Every line in context is sent again on every turn, so waste adds up.
 - Every track file MUST have a `Read first:` line with at most 2 files. The next chat reads those and nothing else before its first reply. A prompt that lists more files: read at most 3, by range.
 - An answer over 15 lines MUST go to a file (`docs/learn/<topic>.md` in the repo) and the reply is the path plus at most 5 lines.
 - Edits: MUST use Edit. A script in a heredoc only for the same change in 3 or more files.
-- At about 60k context: MUST save state to the track and log, then tell the owner to `/clear`. Do not wait for 100k.
-- Compact only mid-task with unsaved reasoning. If state is saved, `/clear` is cheaper.

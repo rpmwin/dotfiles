@@ -86,12 +86,7 @@ usage 50000 >"$tmp/t.jsonl"
 extra="{transcript_path: \"$tmp/t.jsonl\", prompt: \"demo/main: go\"}"
 check "short chat" "" "$(run prompt-check.sh "$(json "$HOME/demo" "$extra")")"
 usage 120000 >>"$tmp/t.jsonl"
-check "long chat" "Context over 100k" "$(run prompt-check.sh "$(json "$HOME/demo" "$extra")")"
-check "long chat tells owner" "systemMessage" "$(run prompt-check.sh "$(json "$HOME/demo" "$extra")")"
-printf '{"type":"assistant","timestamp":"2026-01-01T00:00:00.123Z","message":{"usage":{"cache_read_input_tokens":60000}}}\n' >>"$tmp/t.jsonl"
-check "idle chat" "idle over 1 hour" "$(run prompt-check.sh "$(json "$HOME/demo" "$extra")")"
-echo '{"type":"system","subtype":"compact_boundary"}' >>"$tmp/t.jsonl"
-check "after compaction" "" "$(run prompt-check.sh "$(json "$HOME/demo" "$extra")")"
+check "long chat is silent" "" "$(run prompt-check.sh "$(json "$HOME/demo" "$extra")")"
 check "pre-compact" "Keep: track name (demo/main)" "$(run pre-compact.sh "$(json "$HOME/demo")")"
 
 # stop-check
