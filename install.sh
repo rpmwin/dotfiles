@@ -58,7 +58,7 @@ for f in .zshrc .zshenv .tmux.conf .gitconfig .gitignore_global; do
   [[ -f "$HOME/$f" && ! -L "$HOME/$f" ]] && cp "$HOME/$f" "$BACKUP_DIR/"
 done
 for d in .config/nvim .config/ghostty .config/bat .config/btop .config/lazygit .config/yazi .config/mise .config/atuin .ssh .poshthemes; do
-  [[ -d "$HOME/$d" && ! -L "$HOME/$d" ]] && cp -r "$HOME/$d" "$BACKUP_DIR/"
+  [[ -d "$HOME/$d" && ! -L "$HOME/$d" ]] && cp -R "$HOME/$d" "$BACKUP_DIR/"
 done
 
 # Claude Code writes a settings.json of its own; --adopt would pull it over ours.
