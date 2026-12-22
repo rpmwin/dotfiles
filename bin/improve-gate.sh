@@ -14,7 +14,7 @@ WS=${WORKSPACE_DIR:-$HOME/dev/notebook}
 CACHE=${CLAUDE_CACHE_DIR:-$HOME/.cache/claude}
 week=$(date +%G-W%V)
 
-on_power() { pmset -g batt | grep -q "'AC Power'"; }
+on_power() { [[ $(pmset -g batt) == *"'AC Power'"* ]]; }
 
 # The Chrome bridge stays up without a session, so it does not count.
 session_open() {
