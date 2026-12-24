@@ -34,6 +34,14 @@ brew "kind"
 brew "helm"
 brew "ffmpeg"
 brew "whisper-cpp"
+# WinMac build (~/dev/fun/WinMac)
+brew "rustup"
+brew "llvm"
+brew "lld"
+brew "mingw-w64"
+brew "bison"
+brew "flex"
+brew "pkgconf"
 cask "headlamp" if OS.mac?
 cask "postman" if OS.mac?
 cask "firefox" if OS.mac?
