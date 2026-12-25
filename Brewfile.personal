@@ -42,6 +42,7 @@ brew "mingw-w64"
 brew "bison"
 brew "flex"
 brew "pkgconf"
+brew "macmon"
 cask "headlamp" if OS.mac?
 cask "postman" if OS.mac?
 cask "firefox" if OS.mac?
@@ -50,3 +51,4 @@ cask "raycast" if OS.mac?
 cask "telegram" if OS.mac?
 cask "microsoft-edge" if OS.mac?
 cask "iterm2" if OS.mac?
+cask "stats" if OS.mac?
