@@ -15,3 +15,4 @@
 - One job per chat: learn, build, record, package. A learn chat MUST NOT edit files or open PRs.
 - Every track file MUST have a `Read first:` line with at most 2 files. A prompt that lists more files: read at most 3, by range.
 - Edits: MUST use Edit. A heredoc script only for the same change in 3 or more files.
+- Web research: MUST check official docs before search results, MUST send planned searches in one turn, and MUST stop once there is enough to decide. A claim found only in blogs: say so.

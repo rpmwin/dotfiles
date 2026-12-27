@@ -70,7 +70,7 @@ improve() {
     echo "## State lint"
     python3 -I "$here/state_lint.py" --all --root "$nb" 2>&1 || true
     echo "## Sizes in bytes"
-    (cd "$run" && find notebook dotfiles/claude/.claude \( -name CLAUDE.md -o -path '*/rules/*.md' -o -path 'notebook/tracks/*.md' \) -exec wc -c {} +)
+    (cd "$run" && find notebook dotfiles/claude/.claude \( -name CLAUDE.md -o -name AGENTS.md -o -path '*/rules/*.md' -o -path 'notebook/tracks/*.md' \) -exec wc -c {} +)
   } >"$run/inputs.md"
 
   # No shell, web or MCP tools: this script does all git and gh work.

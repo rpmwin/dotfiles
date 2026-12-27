@@ -82,7 +82,8 @@ fancy() { rm -f ~/.zsh/plain; unset PLAIN_TERM; exec zsh; }
 # Dotfiles manager
 dots() {
   case "$1" in
-    update) cd "$DOTFILES" && git pull && brew bundle --file="$DOTFILES/Brewfile" && "$DOTFILES/stow.sh" ;;
+    update) cd "$DOTFILES" && git pull && brew bundle --file="$DOTFILES/Brewfile" && "$DOTFILES/stow.sh" && "$DOTFILES/scripts/ai-setup.sh" ;;
+    ai)     "$DOTFILES/scripts/ai-setup.sh" ;;
     edit)   $EDITOR "$DOTFILES" ;;
     cd)     cd "$DOTFILES" ;;
     check)  "$DOTFILES/scripts/symlink-check.sh" ;;
@@ -99,6 +100,6 @@ dots() {
       git add -- "$@" && git commit -m "$msg" -- "$@" && git push -u origin HEAD ;;
     status) cd "$DOTFILES" && git status ;;
     skills) shift; "$DOTFILES/scripts/skills-list.sh" "$@" ;;
-    *)      echo "Usage: dots {update|edit|cd|check|add|status|skills}" ;;
+    *)      echo "Usage: dots {update|ai|edit|cd|check|add|status|skills}" ;;
   esac
 }
