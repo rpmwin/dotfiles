@@ -18,7 +18,7 @@ changed=$(git -C "$WS" -c core.quotePath=false status --porcelain --no-renames -
 
 paths=() full=()
 while IFS= read -r file; do
-  [[ $file =~ ^(MAP\.md|tracks/[^\"]+\.md|devices/[^\"/]+\.md|lessons/(inbox|done)\.md)$ ]] ||
+  [[ $file =~ ^((MAP|inbox)\.md|tracks/[^\"]+\.md|journal/[^\"/]+\.md|knowledge/devices/[^\"/]+\.md|knowledge/lessons/(inbox|done)\.md)$ ]] ||
     warn "uncommitted non-state file in $WS ($file); nothing saved."
   paths+=("$file") full+=("$WS/$file")
 done <<<"$changed"

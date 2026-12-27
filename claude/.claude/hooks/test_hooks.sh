@@ -56,9 +56,9 @@ A sample.
 T
 }
 
-mkdir -p "$WORKSPACE_DIR"/{conventions,devices,tracks/demo} "$HOME/demo/sub" "$HOME/plain"
-echo "# State files" >"$WORKSPACE_DIR/conventions/state-files.md"
-echo "# m5-air" >"$WORKSPACE_DIR/devices/m5-air.md"
+mkdir -p "$WORKSPACE_DIR"/{docs/conventions,knowledge/devices,tracks/demo,journal} "$HOME/demo/sub" "$HOME/plain"
+echo "# State files" >"$WORKSPACE_DIR/docs/conventions/state-files.md"
+echo "# m5-air" >"$WORKSPACE_DIR/knowledge/devices/m5-air.md"
 printf '# Map\n\n## demo\n- area: personal\n- repo: x\n- path: ~/demo\n- tracks: main\n' >"$WORKSPACE_DIR/MAP.md"
 track 2026-01-01T10:00+05:30
 git init -q --bare "$tmp/remote.git"
@@ -126,6 +126,10 @@ check "end other file" "non-state file" "$(end)"
 rm "$WORKSPACE_DIR/note.md"
 check "end autosave" "" "$(end)"
 check "end pushed" "chore(state): autosave" "$(subject)"
+echo "# Week" >"$WORKSPACE_DIR/journal/2026-W01.md"
+echo "- idea" >"$WORKSPACE_DIR/inbox.md"
+check "end autosave journal and inbox" "" "$(end)"
+check "end journal is clean" "" "$(git -C "$WORKSPACE_DIR" status --porcelain)"
 
 # statusline
 out=$(run statusline.sh "$(json "$HOME/plain" '{rate_limits: {five_hour: {used_percentage: 12}}}')")
