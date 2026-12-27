@@ -1,4 +1,4 @@
-@AGENTS.md
+@ref/AGENTS.md
 
 # Claude Code only
 
