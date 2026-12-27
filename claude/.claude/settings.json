@@ -1,14 +1,10 @@
 {
-  "model": "sonnet",
-  "effortLevel": "medium",
-  "modelSettings": {
-    "claude-sonnet-5-5": {
-      "effortLevel": "medium"
-    }
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "350000",
+    "BASH_MAX_OUTPUT_LENGTH": "15000",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku",
+    "PONYTAIL_MAP": "0"
   },
-  "theme": "dark",
-  "agentPushNotifEnabled": true,
-  "autoMemoryEnabled": false,
   "permissions": {
     "allow": [
       "Bash(xargs ls *)",
@@ -43,7 +39,12 @@
       "Bash(ruff format --check *)",
       "Bash(shellcheck *)"
     ],
-    "defaultMode": "auto",
+    "deny": [
+      "Read(~/.ssh/id_*)",
+      "Read(~/.oci/**)",
+      "Read(.env)",
+      "Read(.env.*)"
+    ],
     "ask": [
       "Bash(git reset --hard *)",
       "Bash(git clean *)",
@@ -70,39 +71,31 @@
       "Bash(sudo *)",
       "Read(~/.zsh/local.zsh)"
     ],
-    "deny": [
-      "Read(~/.ssh/id_*)",
-      "Read(~/.oci/**)",
-      "Read(.env)",
-      "Read(.env.*)"
-    ]
+    "defaultMode": "auto"
   },
-  "enabledPlugins": {
-    "caveman@caveman": true,
-    "ponytail@ponytail": true,
-    "commit-commands@claude-plugins-official": false,
-    "security-guidance@claude-plugins-official": false,
-    "claude-md-management@claude-plugins-official": false,
-    "session-report@claude-plugins-official": false,
-    "context7@claude-plugins-official": false,
-    "pyright-lsp@claude-plugins-official": false,
-    "github@claude-plugins-official": false,
-    "feature-dev@claude-plugins-official": false,
-    "pr-review-toolkit@claude-plugins-official": false
-  },
-  "extraKnownMarketplaces": {
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    },
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    }
+  "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "dataviz": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "run": "user-invocable-only",
+    "loop": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "docs": "user-invocable-only",
+    "docx": "user-invocable-only",
+    "pptx": "user-invocable-only",
+    "xlsx": "user-invocable-only",
+    "pdf": "user-invocable-only",
+    "morning": "user-invocable-only",
+    "import-memory": "user-invocable-only",
+    "skill-creator": "user-invocable-only",
+    "deep-research": "user-invocable-only",
+    "computer-use": "user-invocable-only",
+    "built-in-browser": "user-invocable-only"
   },
   "hooks": {
     "SessionStart": [
@@ -133,8 +126,8 @@
         "hooks": [
           {
             "type": "command",
-            "if": "Bash(git *)",
             "command": "bash \"$HOME/.claude/hooks/guard-git.sh\"",
+            "if": "Bash(git *)",
             "timeout": 10
           }
         ]
@@ -189,35 +182,56 @@
     "type": "command",
     "command": "bash \"$HOME/.claude/hooks/statusline.sh\""
   },
-  "env": {
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000",
-    "BASH_MAX_OUTPUT_LENGTH": "15000",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku",
-    "PONYTAIL_MAP": "0"
+  "enabledPlugins": {
+    "caveman@caveman": true,
+    "ponytail@ponytail": true,
+    "commit-commands@claude-plugins-official": false,
+    "security-guidance@claude-plugins-official": false,
+    "claude-md-management@claude-plugins-official": false,
+    "session-report@claude-plugins-official": false,
+    "context7@claude-plugins-official": false,
+    "pyright-lsp@claude-plugins-official": false,
+    "github@claude-plugins-official": false,
+    "feature-dev@claude-plugins-official": false,
+    "pr-review-toolkit@claude-plugins-official": false,
+    "andrej-karpathy-skills@karpathy-skills": true,
+    "i-have-adhd@i-have-adhd": true
   },
+  "extraKnownMarketplaces": {
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "forrestchang/andrej-karpathy-skills"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    }
+  },
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "prefersReducedMotion": true,
+  "autoMemoryEnabled": false,
+  "theme": "dark",
   "remoteControlAtStartup": true,
-  "disableClaudeAiConnectors": true,
-  "skillOverrides": {
-    "dataviz": "user-invocable-only",
-    "keybindings-help": "user-invocable-only",
-    "claude-api": "user-invocable-only",
-    "plugin-authoring": "user-invocable-only",
-    "claude-approvals": "user-invocable-only",
-    "run": "user-invocable-only",
-    "loop": "user-invocable-only",
-    "schedule": "user-invocable-only",
-    "fewer-permission-prompts": "user-invocable-only",
-    "docs": "user-invocable-only",
-    "docx": "user-invocable-only",
-    "pptx": "user-invocable-only",
-    "xlsx": "user-invocable-only",
-    "pdf": "user-invocable-only",
-    "morning": "user-invocable-only",
-    "import-memory": "user-invocable-only",
-    "skill-creator": "user-invocable-only",
-    "deep-research": "user-invocable-only",
-    "computer-use": "user-invocable-only",
-    "built-in-browser": "user-invocable-only"
-  },
-  "prefersReducedMotion": true
+  "agentPushNotifEnabled": true
 }
