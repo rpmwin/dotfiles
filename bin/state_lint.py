@@ -97,8 +97,8 @@ def check_track(path, root, lines):
             errors.append((number, f"status '{value}' is not one of {', '.join(STATUSES)}"))
         elif key == "updated" and not (re.fullmatch(STAMP, value) and valid_time(value)):
             errors.append((number, f"updated '{value}' is not YYYY-MM-DDTHH:MM+05:30"))
-        elif key == "device" and not (root / "devices" / f"{value}.md").is_file():
-            errors.append((number, f"no file devices/{value}.md"))
+        elif key == "device" and not (root / "knowledge/devices" / f"{value}.md").is_file():
+            errors.append((number, f"no file knowledge/devices/{value}.md"))
 
     found, section, log_times = [], None, []
     for number, line in enumerate(lines[end + 1:], end + 2):
@@ -164,10 +164,10 @@ def classify(path):
     candidates = []
     if len(parts) > 3 and parts[-3] == "tracks" and path.suffix == ".md":
         candidates.append(("track", path.parents[2]))
-    if len(parts) > 2 and parts[-2] == "devices" and path.suffix == ".md":
-        candidates.append(("device", path.parents[1]))
-    if len(parts) > 2 and parts[-2] == "lessons" and path.name in ("inbox.md", "done.md"):
-        candidates.append(("lesson", path.parents[1]))
+    if len(parts) > 3 and parts[-3:-1] == ("knowledge", "devices") and path.suffix == ".md":
+        candidates.append(("device", path.parents[2]))
+    if len(parts) > 3 and parts[-3:-1] == ("knowledge", "lessons") and path.name in ("inbox.md", "done.md"):
+        candidates.append(("lesson", path.parents[2]))
     if path.name == "MAP.md":
         candidates.append(("map", path.parent))
     for kind, root in candidates:
@@ -180,7 +180,7 @@ def classify(path):
 
 
 def is_workspace(root):
-    return (root / "conventions" / "state-files.md").is_file()
+    return (root / "docs/conventions/state-files.md").is_file()
 
 
 def lint(files):
@@ -218,7 +218,7 @@ def lint(files):
 
 def all_files(root):
     files = [root / "MAP.md", root / "STATE.md"]
-    for pattern in ("tracks/**/*.md", "devices/*.md", "lessons/*.md"):
+    for pattern in ("tracks/**/*.md", "knowledge/devices/*.md", "knowledge/lessons/*.md"):
         files += root.glob(pattern)
     return files
 
@@ -267,11 +267,11 @@ GOOD_MAP = """# Map
 - tracks: none
 """
 GOOD = {
-    "conventions/state-files.md": "# State files\n",
+    "docs/conventions/state-files.md": "# State files\n",
     "MAP.md": GOOD_MAP,
     "tracks/demo/main.md": GOOD_TRACK,
-    "devices/m5-air.md": "# m5-air\n- `~/dev/pro/sandbox` links to `/Users/Shared/sandbox`\n",
-    "lessons/inbox.md": "# Lessons\n\n- 2026-12-05 demo/main: slow. Change: cache.\n",
+    "knowledge/devices/m5-air.md": "# m5-air\n- `~/dev/pro/sandbox` links to `/Users/Shared/sandbox`\n",
+    "knowledge/lessons/inbox.md": "# Lessons\n\n- 2026-12-05 demo/main: slow. Change: cache.\n",
     "STATE.md": "# demo state\n[main](~/dev/notebook/tracks/demo/main.md)\n",
 }
 LOG_LINE = "- 2026-12-05T18:40+05:30 m5-air: made.\n"
@@ -282,7 +282,7 @@ BAD = [
     ("tracks/demo/main.md", "status: active", "status: busy", "is not one of"),
     ("tracks/demo/main.md", "track: demo/main", "track: demo/x", "the file path says"),
     ("tracks/demo/main.md", "18:40+05:30\ndevice", "18:40Z\ndevice", "updated '"),
-    ("tracks/demo/main.md", "device: m5-air", "device: mini", "no file devices/mini.md"),
+    ("tracks/demo/main.md", "device: m5-air", "device: mini", "no file knowledge/devices/mini.md"),
     ("tracks/demo/main.md", "## Owns", "## Has", "sections must be"),
     ("tracks/demo/main.md", "- 2026-12-05 It", "- It", "expected '- YYYY-MM-DD"),
     ("tracks/demo/main.md", "- 2026-12-05 It", "- 2026-13-05 It", "no such date"),
@@ -293,8 +293,8 @@ BAD = [
     ("tracks/demo/main.md", None, "\n" * 40, "the limit is 60"),
     ("tracks/demo/main.md", "- src/", "- /Users/someone/src", "/Users/<name> path"),
     ("tracks/demo/main.md", "- src/", "- ghp_" + "a1" * 18, "looks like a secret"),
-    ("devices/m5-air.md", None, "password = " + "ab12" * 5 + "\n", "looks like a secret"),
-    ("lessons/inbox.md", None, "- slow again\n", "Change: <what>"),
+    ("knowledge/devices/m5-air.md", None, "password = " + "ab12" * 5 + "\n", "looks like a secret"),
+    ("knowledge/lessons/inbox.md", None, "- slow again\n", "Change: <what>"),
     ("STATE.md", None, "x\n" * 14, "the limit is 15"),
     ("MAP.md", "- area: apps\n", "", "empty: missing 'area'"),
     ("MAP.md", "tracks: main", "tracks: main, gone", "no file tracks/demo/gone.md"),
@@ -354,7 +354,7 @@ def main():
     if args.all:
         root = args.root.resolve()
         if not is_workspace(root):
-            parser.error(f"{root} is not the workspace repo (no conventions/state-files.md)")
+            parser.error(f"{root} is not the workspace repo (no docs/conventions/state-files.md)")
         files = all_files(root)
     elif args.files:
         files = [f.resolve() for f in args.files]

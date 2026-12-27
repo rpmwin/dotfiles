@@ -64,8 +64,8 @@ improve() {
   git -C "$WS" worktree add -q -b "improve/$week" "$nb" origin/main
   git -C "$DOTFILES" worktree add -q -b "improve/$week" "$df" origin/main
 
-  mkdir -p "$nb/reports/tokens"
-  { printf '# Tokens %s\n\n```\n' "$week"; "$here/tokens.sh"; echo '```'; } >"$nb/reports/tokens/$week.md"
+  mkdir -p "$nb/archive/reports/tokens"
+  { printf '# Tokens %s\n\n```\n' "$week"; "$here/tokens.sh"; echo '```'; } >"$nb/archive/reports/tokens/$week.md"
   {
     echo "## State lint"
     python3 -I "$here/state_lint.py" --all --root "$nb" 2>&1 || true
@@ -103,14 +103,14 @@ gh pr create -R rpmwin/dotfiles --draft --head improve/$week --title "chore: wee
 MD
   fi
   if changed "$nb"; then
-    [[ ! -f $nb/lessons/done.md ]] || sed -i.bak "s|DOTFILES_PR|$link|g" "$nb/lessons/done.md"
-    rm -f "$nb/lessons/done.md.bak"
+    [[ ! -f $nb/knowledge/lessons/done.md ]] || sed -i.bak "s|DOTFILES_PR|$link|g" "$nb/knowledge/lessons/done.md"
+    rm -f "$nb/knowledge/lessons/done.md.bak"
     commit "$nb" "chore: weekly improvement $week"
     link=$(open_pr "$nb" "$run/pr-notebook.md")
     echo "$link"
-    if grep -q NOTEBOOK_PR "$nb/lessons/done.md" 2>/dev/null; then
-      sed -i.bak "s|NOTEBOOK_PR|$link|g" "$nb/lessons/done.md"
-      rm -f "$nb/lessons/done.md.bak"
+    if grep -q NOTEBOOK_PR "$nb/knowledge/lessons/done.md" 2>/dev/null; then
+      sed -i.bak "s|NOTEBOOK_PR|$link|g" "$nb/knowledge/lessons/done.md"
+      rm -f "$nb/knowledge/lessons/done.md.bak"
       commit "$nb" "docs(lessons): add pr link"
       git -C "$nb" push -q
     fi
