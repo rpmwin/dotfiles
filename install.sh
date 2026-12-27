@@ -136,6 +136,13 @@ fi
 command -v mise &>/dev/null && mise install -y
 
 # ----------------------------------------------------------
+# 11. Claude Code plugins and skills
+# ----------------------------------------------------------
+command -v claude &>/dev/null || curl -fsSL https://claude.ai/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"
+"$DOTFILES/scripts/ai-setup.sh" || echo "  (log in to claude, then run: dots ai)"
+
+# ----------------------------------------------------------
 # Done
 # ----------------------------------------------------------
 echo ""

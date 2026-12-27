@@ -42,7 +42,8 @@ Edit files normally — they're already tracked by git.
 ## Quick commands
 
 ```
-dots update    git pull + brew bundle + re-stow
+dots update    git pull + brew bundle + re-stow + Claude plugins
+dots ai        install or update the Claude plugins and skills only
 dots edit      open dotfiles in editor
 dots cd        cd to dotfiles
 dots check     verify all symlinks

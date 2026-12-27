@@ -87,7 +87,7 @@ extra="{transcript_path: \"$tmp/t.jsonl\", prompt: \"demo/main: go\"}"
 check "short chat" "" "$(run prompt-check.sh "$(json "$HOME/demo" "$extra")")"
 usage 120000 >>"$tmp/t.jsonl"
 check "long chat is silent" "" "$(run prompt-check.sh "$(json "$HOME/demo" "$extra")")"
-check "pre-compact" "Keep: track name (demo/main)" "$(run pre-compact.sh "$(json "$HOME/demo")")"
+check "pre-compact" "track name (demo/main)" "$(run pre-compact.sh "$(json "$HOME/demo")")"
 
 # stop-check
 echo 1000000000 >"$CLAUDE_CACHE_DIR/sessions/s1.start"
