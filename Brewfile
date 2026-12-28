@@ -63,7 +63,7 @@ brew "topgrade"
 brew "yazi"
 
 # Containers & cloud
-brew "colima"
+brew "colima" if OS.mac?
 brew "docker"
 brew "docker-compose"
 brew "docker-buildx"
@@ -78,7 +78,7 @@ brew "nmap"
 brew "mtr"
 brew "ipcalc"
 brew "netcat"
-brew "telnet"
+brew "telnet" if OS.mac?
 
 # Fonts & terminal (macOS)
 cask "font-jetbrains-mono-nerd-font" if OS.mac?

@@ -12,6 +12,10 @@ echo "==> Dotfiles bootstrap ($OS)"
 # 1. Install Homebrew
 # ----------------------------------------------------------
 if ! command -v brew &>/dev/null; then
+  if [[ "$OS" == "Linux" ]] && command -v apt-get &>/dev/null; then
+    echo "==> Installing Homebrew's build tools with apt (needs sudo)..."
+    sudo apt-get update && sudo apt-get install -y build-essential procps curl file git
+  fi
   echo "==> Installing Homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 

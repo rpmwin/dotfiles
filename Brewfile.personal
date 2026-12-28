@@ -21,13 +21,13 @@ cask "google-chrome" if OS.mac?
 # cask "the-unarchiver"
 
 # VS Code extensions (from old Mac)
-vscode "akamud.vscode-theme-onedark"
-vscode "esbenp.prettier-vscode"
-vscode "mechatroner.rainbow-csv"
-vscode "ms-python.python"
-vscode "ms-python.vscode-pylance"
-vscode "ms-python.debugpy"
-vscode "codetypess.xlsx-diff"
+vscode "akamud.vscode-theme-onedark" if OS.mac?
+vscode "esbenp.prettier-vscode" if OS.mac?
+vscode "mechatroner.rainbow-csv" if OS.mac?
+vscode "ms-python.python" if OS.mac?
+vscode "ms-python.vscode-pylance" if OS.mac?
+vscode "ms-python.debugpy" if OS.mac?
+vscode "codetypess.xlsx-diff" if OS.mac?
 
 # Recording-project lab and QC (sandbox repo)
 brew "kind"
@@ -42,7 +42,7 @@ brew "mingw-w64"
 brew "bison"
 brew "flex"
 brew "pkgconf"
-brew "macmon"
+brew "macmon" if OS.mac?
 cask "headlamp" if OS.mac?
 cask "postman" if OS.mac?
 cask "firefox" if OS.mac?
