@@ -91,6 +91,15 @@ if [[ "$OS" == "Darwin" && -f "$DOTFILES/macos.sh" ]]; then
   [[ $REPLY =~ ^[Yy]$ ]] && bash "$DOTFILES/macos.sh"
 fi
 
+# The Nerd Font casks are macOS-only; without the font, prompt and ls icons show as boxes.
+if [[ "$OS" == "Linux" ]] && ! fc-list 2>/dev/null | grep -q "JetBrainsMono Nerd"; then
+  echo "==> Installing JetBrainsMono Nerd Font..."
+  FONT_DIR="$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+  mkdir -p "$FONT_DIR"
+  { curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz | tar -xJ -C "$FONT_DIR" && fc-cache -f >/dev/null; } \
+    || echo "  (font download failed; run ./install.sh again)"
+fi
+
 # ----------------------------------------------------------
 # 6. tmux plugin manager
 # ----------------------------------------------------------
