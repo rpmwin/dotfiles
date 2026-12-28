@@ -20,10 +20,11 @@ for dir in */; do
   # Skip non-stow dirs
   [[ " ${skip[*]} " == *" ${pkg} "* ]] && continue
 
-  # claude/, herdr-app/: link each file, never a whole folder. Otherwise app
-  # state, skills and hooks written next to them land in this public repo.
+  # claude/, herdr-app/, tailscale/: link each file, never a whole folder.
+  # Otherwise app state, skills, hooks and other tools' binaries written next
+  # to them land in this public repo.
   fold=""
-  [[ "$pkg" == "claude" || "$pkg" == "herdr-app" ]] && fold="--no-folding"
+  [[ "$pkg" == "claude" || "$pkg" == "herdr-app" || "$pkg" == "tailscale" ]] && fold="--no-folding"
 
   echo "Stowing $pkg..."
   stow -v $ADOPT $fold --target="$HOME" "$pkg" || failed+=("$pkg")
