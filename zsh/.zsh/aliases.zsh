@@ -123,8 +123,7 @@ alias tls='tmux ls'
 alias tn='tmux new -s'
 
 # AI agents
-alias cc="claude"
-alias ccc="claude --continue"
+alias ccc="cc --continue"
 alias oc="opencode"
 
 # Misc
