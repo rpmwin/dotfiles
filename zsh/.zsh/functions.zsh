@@ -79,6 +79,18 @@ eza_ls() {
 plain() { touch ~/.zsh/plain && exec zsh; }
 fancy() { rm -f ~/.zsh/plain; unset PLAIN_TERM; exec zsh; }
 
+# Claude Code. A macOS SSH shell cannot read the Keychain login, so there it runs
+# in Herdr's core, which starts from the desktop login. ctrl+\ detaches, `hc` returns.
+function cc {  # not cc(): an old cc alias would expand here
+  if [[ "$OSTYPE" == darwin* && -n "$SSH_CONNECTION" && -z "$HC_TERMINAL_ID" && -t 0 && -t 1 ]] && (( $+commands[hc] )); then
+    local name="cc-$(date +%H%M%S)"
+    # Full path: hc's own PATH can find a different claude than this shell.
+    hc run --bg --name "$name" -- "$commands[claude]" "$@" >/dev/null && hc attach "$name"
+  else
+    claude "$@"
+  fi
+}
+
 # Dotfiles manager
 dots() {
   case "$1" in
