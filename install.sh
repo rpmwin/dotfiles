@@ -14,6 +14,10 @@ echo "==> Dotfiles bootstrap ($OS)"
 # 1. Install Homebrew
 # ----------------------------------------------------------
 if ! command -v brew &>/dev/null; then
+  if [[ "$OS" == "Linux" ]] && command -v apt-get &>/dev/null; then
+    echo "==> Installing Homebrew's build tools with apt (needs sudo)..."
+    sudo apt-get update && sudo apt-get install -y build-essential procps curl file git
+  fi
   echo "==> Installing Homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
@@ -90,6 +94,15 @@ if [[ "$OS" == "Darwin" && -f "$DOTFILES/macos.sh" ]]; then
   read -p "Apply macOS defaults? [y/N] " -n 1 -r
   echo
   [[ $REPLY =~ ^[Yy]$ ]] && bash "$DOTFILES/macos.sh"
+fi
+
+# The Nerd Font casks are macOS-only; without the font, prompt and ls icons show as boxes.
+if [[ "$OS" == "Linux" ]] && ! grep -q "JetBrainsMono Nerd" < <(fc-list 2>/dev/null); then
+  echo "==> Installing JetBrainsMono Nerd Font..."
+  FONT_DIR="$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+  mkdir -p "$FONT_DIR"
+  { curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz | tar -xJ -C "$FONT_DIR" && fc-cache -f >/dev/null; } \
+    || failed+=("Nerd Font")
 fi
 
 # ----------------------------------------------------------

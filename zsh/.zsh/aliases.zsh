@@ -127,7 +127,6 @@ alias ccc="cc --continue"
 alias oc="opencode"
 
 # Misc
-alias awake="caffeinate -dimsu"      # keep Mac awake until Ctrl-C
 alias ff="fastfetch"
 alias lzd="lazydocker"
 

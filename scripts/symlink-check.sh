@@ -14,6 +14,7 @@ print_step "Checking symlinks..."
 # Every tracked file in a stow package must resolve from $HOME to the repo copy.
 # -ef holds whether stow linked the file itself or a folder above it.
 while IFS= read -r file; do
+  [[ "$file" == tailscale/* && "$(uname)" != "Darwin" ]] && continue
   case "$file" in
     bin/*|scripts/*|hooks/*|docs/*|.github/*|.claude/*) continue ;;
     */*) ;;

@@ -11,6 +11,8 @@ ADOPT=""
 
 # Auto-detect: any dir with dotfiles (not bin/scripts/hooks/docs/.github)
 skip=(bin scripts hooks docs .github .git .claude)
+# tailscale/ wraps the Mac app; on Linux it would hide the real tailscale.
+[[ "$(uname)" == "Darwin" ]] || skip+=(tailscale)
 
 failed=()
 
