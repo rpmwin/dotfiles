@@ -79,6 +79,7 @@ brew "mtr"
 brew "ipcalc"
 brew "netcat"
 brew "telnet" if OS.mac?
+brew "xclip" if OS.linux?  # clipboard for nvim and tmux-yank
 
 # Fonts & terminal (macOS)
 cask "font-jetbrains-mono-nerd-font" if OS.mac?
